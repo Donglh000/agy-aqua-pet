@@ -1,0 +1,25 @@
+{
+  "name": "agy-aqua-pet",
+  "version": "2.5.1",
+  "description": "Zero-dependency Antigravity Desktop enhancement: 7-pose KonoSuba Aqua desktop pet with mini-scenarios, native-look smooth typing caret, and 5-stage ink-flow stream fade.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "inject": "node src/index.mjs inject",
+    "watch": "node src/index.mjs watch",
+    "stop": "node src/index.mjs stop",
+    "remove": "node src/index.mjs remove"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "desktop-pet",
+    "aqua",
+    "konosuba",
+    "smooth-caret",
+    "cdp"
+  ],
+  "license": "MIT"
+}

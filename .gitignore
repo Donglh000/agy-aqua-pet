@@ -1,0 +1,7 @@
+watch.pid
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.b64.txt

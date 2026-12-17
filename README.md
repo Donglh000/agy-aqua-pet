@@ -1,0 +1,69 @@
+# agy-aqua-pet
+
+零依赖、零侵入的 **Antigravity Desktop** 桌面增强工具：为输入框上方加入 **7 姿态《为美好的世界献上祝福》阿库娅（Aqua）互动桌宠与微型小剧场**，同时自带 **原生风格平滑打字光标** 与 **五级水墨流式文字淡入（CSS Custom Highlight API）**。
+
+> **安全与零侵入**：不修改 Antigravity 安装包、`app.asar` 或任何插件源码，仅通过本地 Chrome DevTools Protocol（`DevToolsActivePort`）热注入 DOM/CSS，随时一键彻底卸载恢复原生。
+
+## ✨ 核心特性
+
+### 1. 7 姿态高清手绘阿库娅桌宠 + 专属小剧场
+每 9–14 秒自动在 7 种姿态间不重样随机轮换，每种姿态均配有连续位移、专属粒子特效与《素晴》人设台词（专注打字时自动静默不弹气泡挡视线）：
+
+| 姿态 | 素材 | 小剧情编排 |
+| :--- | :--- | :--- |
+| **工地搬砖 (`worker`)** | `assets/aqua-worker.webp` | 穿《素晴》第一季开头无外套白 T 恤工装，抱红砖沿输入框左右运货、停下擦汗（`🧱💦`） |
+| **坐边摸鱼 (`sit`)** | `assets/aqua-sit.webp` | 走到角落坐上输入框边缘晃腿、歪头围观、哼阿克西斯圣歌 / 讨高级起泡酒 |
+| **趴睡做梦 (`sleep`)** | `assets/aqua-sleep.webp` | 趴下打盹、梦里飘出 `💤` 与 `🍶`，打字或点击会惊醒坐起 |
+| **街边传教 (`walk`)** | `assets/aqua.webp` | 沿输入框顶边左右巡逻张望，推销阿克西斯教团与高纯度肥皂 |
+| **公会宴会 (`jump`)** | `assets/aqua-jump.webp` | 连续转身蹦跳撒花（`🎉🌸✨`）；AI 每次回复完成也会自动蹦起来庆祝 |
+| **花鸟风月 (`magic`)** | `assets/aqua-magic.webp` | 浮空展开蓝色水波光环 + 水花花瓣净化 Bug；AI 思考中自动保持施法加持 |
+| **青蛙追击 (`cry`)** | `assets/aqua-cry.webp` | 边哭边沿输入框慌张左右逃窜（`🐸💦`）；按住拖起或 3 秒内连戳 3 下也会大哭 |
+
+### 2. 原生风格平滑打字光标（Smooth Caret）
+- 保持原生 `1.5px` 利落线条与标准闪烁节拍，仅增加丝滑的 `68ms` 缓动位移动效。
+
+### 3. 五级水墨流式淡入（Ink-Flow Stream Fade）
+- 基于浏览器原生 `CSS.highlights` API 实现 AI 流式输出文字的 5 级渐变淡入，**零 React DOM 节点改写**，不影响复制与选中。
+
+### 4. 轻量无感后台守护（Windows 开机自启）
+- 内置 80 字节轻量探针轮询（每 3 秒检测一次，未打开 Antigravity 时零负载；已注入窗口绝不重复传输载荷）。
+- 内置单实例 PID 锁，支持无黑框静默开机自启。
+
+## 🚀 快速开始
+
+### 环境要求
+- **Node.js >= 22**（零外部 npm 依赖，开箱即用）
+- **Antigravity Desktop**（Windows）
+
+### 命令行运行
+```bash
+git clone https://github.com/Donglh000/agy-aqua-pet.git
+cd agy-aqua-pet
+
+# 立即注入到当前 Antigravity 窗口
+npm run inject
+
+# 启动后台守护（新开窗口自动补注）
+npm run watch
+
+# 停止后台守护 / 移除页面特效
+npm run stop
+npm run remove
+```
+
+### Windows 一键脚本（`scripts/`）
+- `scripts/开启特效.cmd` — 单次立即注入
+- `scripts/后台常驻.cmd` — 无黑框静默后台常驻
+- `scripts/开启开机自启.cmd` — 注册 Windows 登录静默自启，以后打开 Antigravity 3 秒内自动生效
+- `scripts/取消开机自启.cmd` — 取消开机自启并停止守护
+- `scripts/关闭特效.cmd` — 停止守护并移除页面特效
+
+## 🎨 自定义角色与称呼
+- **修改称呼**：在 `src/payload.mjs` 中全局替换 `老大` 为你喜欢的称呼即可。
+- **更换自己的二次元角色**：将纯绿幕（`#00FF00`）立绘用 `tools/cutout.py`（需 `Pillow`）一键抠图导出透明 WebP 覆盖 `assets/` 下对应文件即可：
+  ```bash
+  python tools/cutout.py input.jpg ./assets aqua 240
+  ```
+
+## 📄 License
+[MIT](./LICENSE)
