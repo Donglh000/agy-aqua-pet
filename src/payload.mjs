@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-export const PAYLOAD_VERSION = '2.5.1';
+export const PAYLOAD_VERSION = '2.6.0';
 
 const ASSETS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 
@@ -616,48 +616,48 @@ export const INJECT_PAYLOAD = `(function () {
     });
   }
 
-  // 4. HD 6-Pose Aqua Mascot (Idle / Sit / Sleep / Jump / Proud Magic / Crying Panic)
+  // 4. HD 7-Pose KonoSuba Aqua Mascot (Canon Personality: Dim-witted, Sassy, Snarky, Overconfident Goddess & Instant Crybaby)
   const EGGS = {
     general: [
-      { tag: '✨ 宴会才艺 · 花鸟风月', text: '看好了老大！花鸟风月——！（噗嗤喷出华丽水花）', fx: 'nature', pose: 'magic', anim: 'magic' },
-      { tag: '💧 水之女神 · 净化', text: 'Purification！净化！把代码里的 Bug 统统净化成白开水吧！', fx: 'purify', pose: 'magic', anim: 'magic' },
-      { tag: '🐸 紧急避难', text: '呜哇哇哇！大青蛙过来了！老大快救我啊——！！', fx: 'panic', pose: 'cry', anim: 'panic' },
-      { tag: '🍶 摸鱼讨酒', text: '喂老大～今天工作这么辛苦，请女神喝一瓶高级起泡酒不过分吧？', fx: 'sparkle', pose: 'sit', anim: 'sit', keepRest: 'sit' },
-      { tag: '💸 绝对不是欠债', text: '才、才没有欠一亿厄里斯呢！那是女神的战略性赤字！', fx: 'panic', pose: 'cry', anim: 'panic' },
-      { tag: '📢 阿克西斯教团', text: '阿克西斯教团常年招新！只要信奉我，就送高纯度肥皂哦！', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
-      { tag: '👑 女神的骄傲', text: '我可是货真价实的水之女神阿库娅哦！老大快多夸夸我嘛～', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
-      { tag: '😤 宴会才艺最强', text: '哼！惠惠那种一天只能放一发的爆裂魔法，哪有我的宴会才艺实用！', fx: 'nature', pose: 'magic', anim: 'magic' },
-      { tag: '🌊 洪水警告', text: '要不要我放一发神圣洪水冲走所有需求？……好吧老大你别瞪我！', fx: 'purify', pose: 'idle', anim: 'tilt' },
-      { tag: '🪑 坐着围观', text: '站累了，我就坐输入框边上看老大写代码好啦～加油哦老大！', fx: 'sparkle', pose: 'sit', anim: 'sit', keepRest: 'sit' },
-      { tag: '🧱 工地搬砖中', text: '呜呜呜明明是水之女神，为什么还要穿工装搬砖还债啊老大——！', fx: 'work', pose: 'worker', anim: 'work', keepRest: 'worker' },
-      { tag: '⚒️ 砌墙小能手', text: '嘿咻嘿咻！你看我搬砖干活超稳的吧老大？今天工钱结完我要买高级酒！', fx: 'work', pose: 'worker', anim: 'work', keepRest: 'worker' }
+      { tag: '🌸 毫无卵用的绝技', text: '看好了老大！终极宴会才艺——花鸟风月！！……什么？你问这能不能修 Bug？当然不能，但很华丽对吧！', fx: 'nature', pose: 'magic', anim: 'magic' },
+      { tag: '💧 Purification 事故', text: 'Purification！净化！把 Bug 统统净化掉！……诶？我好像顺手把你的缓存也净化成白开水了，嘿嘿！', fx: 'purify', pose: 'magic', anim: 'magic' },
+      { tag: '🐸 一秒破防', text: '呜哇哇哇！！大青蛙过来了！！刚才嘲笑你写代码慢是我不对，老大快救我啊——！！', fx: 'panic', pose: 'cry', anim: 'panic' },
+      { tag: '🍶 尖酸讨酒', text: '啧，老大你赚这么多钱，请至高无上的水之女神喝一瓶高级起泡酒会死吗？小气鬼！', fx: 'sparkle', pose: 'sit', anim: 'sit', keepRest: 'sit' },
+      { tag: '💸 智力锁死赖账', text: '才、才没有欠一亿厄里斯呢！只要把账单全净化成白纸，债务就等于零！我简直是天才对吧老大！', fx: 'panic', pose: 'cry', anim: 'panic' },
+      { tag: '📢 强塞入教书', text: '趁老大现在脑子有点迷糊，快把这张阿克西斯教入教申请书签了吧！不签的话我就坐这儿哭给你看哦！', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
+      { tag: '👑 突然神性大发', text: '凡人老大！还不快跪下来感谢水之女神屈尊降临在你的输入框上？顺便把今天的零食上供一下！', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
+      { tag: '😤 踩一捧一', text: '哼！惠惠那种一天只能放一发爆裂魔法就趴地的家伙，哪有我全能女神实用！……喂，你不许提宴会才艺！', fx: 'nature', pose: 'magic', anim: 'magic' },
+      { tag: '😏 毒舌围观', text: '喂老大，这行代码写得……怎么说呢，很有凡人苦苦挣扎的美感呢！噗哈哈哈——别瞪我嘛！', fx: 'purify', pose: 'idle', anim: 'tilt' },
+      { tag: '🪑 屑女神摸鱼', text: '你先慢慢改 Bug 吧老大，本女神就坐这儿晃腿欣赏你抓耳挠腮的样子好啦～加油哦凡人！', fx: 'sparkle', pose: 'sit', anim: 'sit', keepRest: 'sit' },
+      { tag: '🧱 嘴硬搬砖', text: '哈？！凭什么水之女神要陪你在工地搬砖啊老大！才不是因为昨晚把酒钱全赊你账上了呢！', fx: 'work', pose: 'worker', anim: 'work', keepRest: 'worker' },
+      { tag: '⚒️ 犯蠢砌墙', text: '嘿咻！本女神砌的墙绝对牢不可破！……诶？老大你干嘛盯着我看，我是不是把出口也给砌死了？', fx: 'work', pose: 'worker', anim: 'work', keepRest: 'worker' }
     ],
     wakeUp: [
-      { tag: '😪 被戳醒啦', text: '唔嗯……再让我睡五分钟嘛老大……好吧好吧我起来就是了！', fx: 'zzz', pose: 'sit', anim: 'sit', keepRest: 'sit' },
-      { tag: '💤 刚梦到起泡酒', text: '呀！老大你干嘛戳我！我刚刚正梦到一泳池高级起泡酒呢！', fx: 'sparkle', pose: 'idle', anim: 'hop', keepRest: 'idle' }
+      { tag: '😤 起床气毒舌', text: '干嘛戳我啊老大！没看见尊贵的女神正在补美容觉吗？吵醒我是要赔一瓶高级起泡酒的哦！', fx: 'zzz', pose: 'sit', anim: 'sit', keepRest: 'sit' },
+      { tag: '💤 美梦被打断', text: '呀！老大你好烦啊！我刚刚正梦到把所有欠条都净化成白开水呢！赔我美梦！', fx: 'sparkle', pose: 'idle', anim: 'hop', keepRest: 'idle' }
     ],
     multiPoke: [
-      { tag: '😭 女神崩溃中', text: '别戳啦老大！！再戳的话水之女神的发型都要乱掉啦——呜哇哇哇！！', fx: 'panic', pose: 'cry', anim: 'panic' },
-      { tag: '💦 救命啊和真', text: '呜呜呜老大欺负女神啦！我要向阿克西斯教团投诉你——！', fx: 'panic', pose: 'cry', anim: 'panic' }
+      { tag: '😭 秒怂大哭', text: '别戳啦老大！！呜哇哇哇对不起我再也不毒舌吐槽你了！水之女神的发型都要被你戳秃啦——！！', fx: 'panic', pose: 'cry', anim: 'panic' },
+      { tag: '💦 撒泼打滚', text: '呜呜呜老大欺负女神啦！没天理啦！我要去阿克西斯教团发传单说你是大坏蛋——！', fx: 'panic', pose: 'cry', anim: 'panic' }
     ],
     dragged: [
-      { tag: '😱 被拎起来啦', text: '呀——！！快放我下来老大！女神不能这样被拎着走啦！！', fx: 'panic', pose: 'cry', anim: 'panic' }
+      { tag: '😱 颜面扫地', text: '呀——！！快放我下来老大！你竟敢像拎小猫一样拎着掌管水的至高女神！！救命啊和真——！！', fx: 'panic', pose: 'cry', anim: 'panic' }
     ],
     lateNight: [
-      { tag: '🌙 深夜女神提醒', text: '都半夜啦老大！再熬夜的话，女神我也要趴这儿睡回笼觉了哦～', fx: 'zzz', pose: 'sleep', anim: 'sleep', keepRest: 'sleep' },
-      { tag: '💚 神圣治愈', text: '深夜还在忙辛苦啦老大！赏你一发【Heal】把精力回满！', fx: 'purify', pose: 'magic', anim: 'magic' }
+      { tag: '🌙 毒舌熬夜警告', text: '都半夜了老大还在死磕啊？再熬下去头发都要掉光啦！本女神可不管，我要先趴这儿睡了～', fx: 'zzz', pose: 'sleep', anim: 'sleep', keepRest: 'sleep' },
+      { tag: '💚 勉为其难治愈', text: '真是拿你这个凡人没办法！本女神大发慈悲赏你一发【Heal】，赶紧收工睡觉去吧！', fx: 'purify', pose: 'magic', anim: 'magic' }
     ],
     typing: [
-      { tag: '⚡ 手速惊人', text: '哇！老大打字好快！比和真被大青蛙追的时候跑得还快！', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
-      { tag: '✨ 技能咏唱', text: '好长的咒语！老大是在咏唱什么超厉害的禁咒吗？', fx: 'purify', pose: 'magic', anim: 'tilt' }
+      { tag: '😏 嘲讽手速', text: '哇哦，敲键盘这么用力，老大是在跟代码吵架吗？比和真被大青蛙追的时候还拼命呢！', fx: 'sparkle', pose: 'jump', anim: 'cheer' },
+      { tag: '🤔 看不懂但嘴硬', text: '这一大串鬼画符是什么呀……咳咳！身为女神我当然全看得懂，只是懒得帮你写罢了！', fx: 'purify', pose: 'magic', anim: 'tilt' }
     ],
     idle: [
-      { tag: '💤 摸鱼打盹', text: '老大发呆了……那女神我就趴在输入框上偷偷打个盹啦～呼呼……', fx: 'zzz', pose: 'sleep', anim: 'sleep', keepRest: 'sleep' },
-      { tag: '🪑 晃腿等老大', text: '好无聊啊老大～我就坐这儿晃腿等你，快陪我玩花鸟风月嘛～', fx: 'nature', pose: 'sit', anim: 'sit', keepRest: 'sit' }
+      { tag: '💤 趁机偷懒', text: '老大发呆了……嘿嘿，那我偷偷从你钱包里拿点买酒钱，应该不会被发现吧……', fx: 'zzz', pose: 'sleep', anim: 'sleep', keepRest: 'sleep' },
+      { tag: '😏 嫌弃效率', text: '喂老大，盯着屏幕发呆三分钟了哦？连我这个智力值最低的女神都知道该歇会儿了呢～', fx: 'nature', pose: 'sit', anim: 'sit', keepRest: 'sit' }
     ],
     thinking: [
-      { tag: '💧 净化中', text: '交给我这个水之女神来帮你加持幸运值吧！（虽然我幸运值最低…）', fx: 'purify', pose: 'magic', anim: 'magic' },
-      { tag: '✨ 祈祷 Buff', text: '女神的祝福！希望这次一口气跑通不报错！', fx: 'sparkle', pose: 'magic', anim: 'magic' }
+      { tag: '💧 反向幸运加持', text: '交给我水之女神来帮你祈福吧！……虽然我幸运值是全队最低，但应该不会更糟吧？大概！', fx: 'purify', pose: 'magic', anim: 'magic' },
+      { tag: '👑 提前抢功', text: '要是待会儿一口气跑通不报错，那 100% 是本女神的神力加护哦老大！要是报错了就怪电脑！', fx: 'sparkle', pose: 'magic', anim: 'magic' }
     ]
   };
 
@@ -978,38 +978,38 @@ export const INJECT_PAYLOAD = `(function () {
 
   const SCENES = {
     worker: [
-      { tag: '🧱 阿克塞尔工地 · 搬砖中', text: '嘿咻、嘿咻……把这摞砖搬到输入框那边就能领工钱买酒啦！' },
-      { tag: '⚒️ 砌墙小能手', text: '看好了老大！我可是水之女神，砌的墙比魔王城城墙还结实！' },
-      { tag: '💦 还债打工日记', text: '呜呜明明是尊贵的女神，为什么要在工地搬砖还那一亿厄里斯啊……' }
+      { tag: '🧱 屑女神搬砖中', text: '哈？！凭什么掌管水的至高女神要在工地搬砖啊老大！……什么？因为昨晚酒钱赊你账上了？才没有！' },
+      { tag: '⚒️ 智力锁定最低', text: '嘿咻！本女神砌的墙绝对牢不可破！……诶？老大你干嘛盯着我看，我是不是把门也给砌死了？' },
+      { tag: '💦 嘴硬打工日记', text: '哼！搬砖也只是女神体察民情的修行而已！才不是为了还那一亿厄里斯的债呢，别用那种眼神看我！' }
     ],
     sit: [
-      { tag: '🪑 坐边摸鱼中', text: '呼～站累了，我就坐输入框边上晃腿围观老大写代码好啦！' },
-      { tag: '🍶 女神讨酒时间', text: '老大～看我坐得这么乖，收工后请喝一瓶高级起泡酒不过分吧？' },
-      { tag: '🎵 哼着阿克西斯圣歌', text: '啦啦啦～信奉阿库娅大人，Bug 自动退散～♪' }
+      { tag: '😏 毒舌围观中', text: '喂老大，你盯着屏幕发呆好久了吧？连我这个智力值最低的女神都知道该换个思路了哦～噗嗤！' },
+      { tag: '🍶 尖酸讨酒时间', text: '啧，代码写得这么慢，难怪连高级起泡酒都请不起本女神喝呢～……好啦别瞪我，赏你摸下头嘛！' },
+      { tag: '👑 突然神性大发', text: '凡人老大，还不快跪下来感谢水之女神屈尊坐在你的输入框上为你祈福？顺便把零食交出来！' }
     ],
     sleep: [
-      { tag: '💤 偷懒打盹中', text: '呼呼……zzZ……好多高级起泡酒……嘿嘿……老大别叫醒我……' },
-      { tag: '🌙 梦游阿克塞尔', text: '唔嗯……和真别抢我的零花钱……zzZ……' }
+      { tag: '💤 蠢萌做美梦', text: '呼呼……zzZ……只要把欠条全净化成白开水，我就没有欠债了……嘿嘿我真是天才……' },
+      { tag: '🌙 梦里也在甩锅', text: '唔嗯……绝对不是我惹的祸……都是和真和老大的错……zzZ……' }
     ],
     walk: [
-      { tag: '📢 街边传教巡逻', text: '这位路过的老大！有没有兴趣加入阿克西斯教团呀？入会送高纯度肥皂哦！' },
-      { tag: '👀 视察工作进度', text: '我来巡逻检查一下！嗯嗯，老大今天写的代码看起来很有女神的加护呢！' },
-      { tag: '👑 女神的日常巡视', text: '本女神路过这里，顺便给老大的输入框施加一点点幸运 Buff～' }
+      { tag: '📢 强塞入教申请书', text: '老大老大！趁你现在脑子有点迷糊，快把这张阿克西斯教入教申请书签了吧！签完送高纯度肥皂哦！' },
+      { tag: '😏 毒舌巡逻视察', text: '让我来视察一下～嗯嗯，这行代码写得……怎么说呢，很有凡人挣扎求生的美感呢！噗哈哈哈！' },
+      { tag: '👑 女神降临巡视', text: '本女神大发慈悲路过这里！老大你是不是感动得快哭出来了？不用客气，直接打钱买酒就行！' }
     ],
     jump: [
-      { tag: '🎉 公会宴会时间', text: '太棒啦老大！为了庆祝今天也在努力，今晚去公会开宴会干杯吧！' },
-      { tag: '✨ 宴会才艺大成功', text: '锵锵——！刚才跳得帅不帅？老大快给水之女神鼓掌嘛！' },
-      { tag: '👑 女神高光时刻', text: '哼哼～有我水之女神阿库娅在，什么难题都能轻松搞定啦！' }
+      { tag: '🎉 得意忘形中', text: '哇哈哈哈哈！看到了吗老大！全靠本女神的绝世才华才搞定的！今晚去公会开香槟——当然你请客！' },
+      { tag: '😤 踩一捧一', text: '哼！惠惠那种一天只能放一发爆裂魔法就趴地的家伙，哪有我实用！……喂，不许提宴会才艺！' },
+      { tag: '✨ 神性大发时刻', text: '赞美我吧！崇拜我吧！水之女神阿库娅大人今天也是完美无瑕哒！（下一秒差点踩空）' }
     ],
     magic: [
-      { tag: '🌸 宴会才艺 · 花鸟风月', text: '看好了老大！花鸟风月——！（噗嗤喷出一大片华丽水花和花瓣）' },
-      { tag: '💧 神圣净化 · Purification', text: 'Purification！净化！把代码里的 Bug 和报错统统净化成白开水吧！' },
-      { tag: '💚 女神的治愈', text: '赏你一发【Heal】！老大的疲劳值和颈椎酸痛统统飞走吧～' }
+      { tag: '🌸 毫无卵用的绝技', text: '看好了老大！终极宴会才艺——花鸟风月！！……什么？问能不能修 Bug？当然不能，但很好看对吧！' },
+      { tag: '💧 Purification 事故', text: 'Purification！净化！把 Bug 统统净化掉！……诶？老大，我好像顺手把你的缓存也净化成白开水了！' },
+      { tag: '✨ 反向幸运加持', text: '赏你一发【神圣祝福】！虽然我幸运值是全队最低，但给老大用应该……大概没问题吧？' }
     ],
     cry: [
-      { tag: '🐸 巨大青蛙来袭！', text: '呜哇哇哇！大青蛙追过来了！！老大快放我进输入框里躲一躲啊——！！' },
-      { tag: '💸 想起欠债一亿厄里斯', text: '呜呜呜刚才算了一下酒钱……又欠了一大笔债怎么办啊老大——！' },
-      { tag: '😭 救命啊老大', text: '呀——！我再也不乱花钱买奇怪的道具了！老大快安慰我呜呜呜！' }
+      { tag: '🐸 一秒破防逃窜', text: '呜哇哇哇！！大青蛙追过来了！！刚才嘲笑你写代码慢是我不对，老大快把我塞输入框里藏起来呜呜呜！！' },
+      { tag: '💸 债主上门幻觉', text: '呜呜呜老大救命！我好像看见债主拿着一亿厄里斯账单追过来了！快用你工资替女神垫一下嘛——！' },
+      { tag: '😭 撒泼抱大腿', text: '呀——！！别不理我啊老大！欺负水之女神会遭天谴的！呜哇哇哇快安慰我啦——！' }
     ]
   };
 
