@@ -1,5 +1,7 @@
 # agy-aqua-pet
 
+![agy-aqua-pet 效果预览](./docs/preview-banner.png)
+
 零依赖、零侵入的 **Antigravity Desktop** 桌面增强工具：为输入框上方加入 **7 姿态《为美好的世界献上祝福》阿库娅（Aqua）互动桌宠与微型小剧场**，同时自带 **原生风格平滑打字光标** 与 **五级水墨流式文字淡入（CSS Custom Highlight API）**。
 
 > **安全与零侵入**：不修改 Antigravity 安装包、`app.asar` 或任何插件源码，仅通过本地 Chrome DevTools Protocol（`DevToolsActivePort`）热注入 DOM/CSS，随时一键彻底卸载恢复原生。
@@ -7,6 +9,9 @@
 ## ✨ 核心特性
 
 ### 1. 7 姿态高清手绘阿库娅桌宠 + 原著性格小剧场
+
+![7 大姿态全图鉴](./docs/preview-poses.png)
+
 完美还原《素晴》原作中阿库娅**呆萌犯蠢、偶尔尖酸刻薄毒舌、动不动神性大发、一秒破防哭唧唧**的反差性格！每 9–14 秒自动在 7 种姿态间不重样随机轮换，每种姿态均配有连续位移、专属粒子特效与原著风吐槽台词（专注打字时自动静默不弹气泡挡视线）：
 
 | 姿态 | 素材 | 小剧情编排 |
