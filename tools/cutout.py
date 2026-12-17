@@ -1,4 +1,4 @@
-﻿import sys, os, base64
+﻿import sys, os
 from collections import deque
 from PIL import Image
 
@@ -78,8 +78,5 @@ im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
 
 out_webp = os.path.join(out_dir, f"{prefix}.webp")
 im.save(out_webp, "WEBP", quality=90, method=6)
-data = open(out_webp, "rb").read()
-b64 = base64.b64encode(data).decode("ascii")
-out_b64 = os.path.join(out_dir, f"{prefix}.b64.txt")
-open(out_b64, "w", encoding="ascii").write(b64)
-print(f"OK_WEBP {prefix} {target_w}x{target_h} bytes={len(data)} b64={len(b64)}")
+size = os.path.getsize(out_webp)
+print(f"OK_WEBP {prefix} {target_w}x{target_h} bytes={size}")

@@ -1,7 +1,7 @@
-// Agy Typing FX — Payload v2.5.0
+// Agy Aqua Pet — Payload v2.6.0
 // 1. Native-Look Smooth Caret
 // 2. 5-Stage Ink-Flow Stream Fade (CSS.highlights)
-// 3. HD Hand-Drawn 7-Pose Aqua Mascot with Per-Pose Mini-Scenarios (Choreographed Moves, Props/Particles & KonoSuba Lines)
+// 3. HD Hand-Drawn 7-Pose KonoSuba Aqua Mascot with Per-Pose Mini-Scenarios
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -105,7 +105,7 @@ export const INJECT_PAYLOAD = `(function () {
     ::highlight(agy-tfx-f3) { color: color-mix(in srgb, var(--foreground, currentColor) 78%, transparent); }
     ::highlight(agy-tfx-f4) { color: color-mix(in srgb, var(--foreground, currentColor) 92%, transparent); }
 
-    /* HD 3-Sprite Interactive Aqua Stage */
+    /* HD 7-Pose Interactive Aqua Stage */
     .agy-aqua-stage {
       position: fixed;
       width: 68px;
@@ -718,7 +718,7 @@ export const INJECT_PAYLOAD = `(function () {
   let isDragging = false;
   let dragHoldTimer = 0;
   let dragStartX = 0, dragStartY = 0, dragMoved = false;
-  let tiltRaf = 0, mouseX = 0, mouseY = 0;
+  let tiltRaf = 0, mouseX = 0;
   const recentClicks = [];
 
   function isBusyAnim() {
@@ -805,7 +805,6 @@ export const INJECT_PAYLOAD = `(function () {
   }
   const onPointerMove = (e) => {
     mouseX = e.clientX;
-    mouseY = e.clientY;
     if (isDragging) {
       if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 6) dragMoved = true;
       if (dragMoved) {
