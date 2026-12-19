@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-export const PAYLOAD_VERSION = '2.6.0';
+export const PAYLOAD_VERSION = '2.6.1';
 
 const ASSETS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 
@@ -295,38 +295,40 @@ export const INJECT_PAYLOAD = `(function () {
     .agy-aqua-bubble {
       position: fixed;
       z-index: 9995;
-      max-width: 248px;
-      padding: 8px 12px;
-      border-radius: 14px 14px 4px 14px;
-      font-size: 12px;
-      line-height: 1.5;
+      max-width: 215px;
+      padding: 5px 9px;
+      border-radius: 12px 12px 3px 12px;
+      font-size: 11px;
+      line-height: 1.4;
       font-weight: 500;
       color: var(--foreground, #1e293b);
-      background: color-mix(in srgb, var(--card, #ffffff) 94%, #e0f2fe);
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 8px 24px -6px rgba(14, 165, 233, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
-      backdrop-filter: blur(8px);
-      pointer-events: auto;
-      cursor: pointer;
+      background: color-mix(in srgb, var(--card, #ffffff) 82%, transparent);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 4px 14px -4px rgba(14, 165, 233, 0.18);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
       opacity: 0;
-      transform: translate3d(0, 6px, 0) scale(0.95);
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 4px, 0) scale(0.96);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       user-select: none;
     }
     .agy-aqua-bubble.show {
-      opacity: 1;
+      opacity: 0.92;
       transform: translate3d(0, 0, 0) scale(1);
     }
     .agy-aqua-bubble.panic {
-      border-color: rgba(244, 114, 182, 0.72);
+      border-color: rgba(244, 114, 182, 0.6);
     }
     .agy-aqua-bubble-tag {
-      display: inline-block;
+      display: inline;
       font-size: 10px;
       font-weight: 700;
       color: #0284c7;
-      margin-bottom: 2px;
-      letter-spacing: 0.02em;
+      margin-right: 4px;
+      letter-spacing: 0.01em;
+    }
+    .agy-aqua-bubble-body {
+      display: inline;
     }
     :root.dark .agy-aqua-bubble-tag, body.dark .agy-aqua-bubble-tag {
       color: #7dd3fc;
@@ -483,7 +485,14 @@ export const INJECT_PAYLOAD = `(function () {
   };
   const onKeyDown = () => { lastActivityAt = Date.now(); scheduleCaret(true); };
   const onSelChange = () => scheduleCaret(false);
-  const onScroll = () => { scheduleCaret(false); syncAquaPos(); };
+  const onScroll = () => {
+    scheduleCaret(false);
+    syncAquaPos();
+    if (bubble.classList.contains('show')) {
+      clearTimeout(bubbleHideTimer);
+      bubble.classList.remove('show', 'panic');
+    }
+  };
   const onBlur = () => hideCaret();
   const onResize = () => syncAquaPos();
   const onVisChange = () => { if (document.hidden) hideCaret(); };
@@ -785,10 +794,11 @@ export const INJECT_PAYLOAD = `(function () {
     stage.style.left = Math.round(pos.left) + 'px';
     stage.style.top = Math.round(pos.top) + 'px';
     if (bubble.classList.contains('show')) {
-      const bw = bubble.offsetWidth || 220;
-      const bh = bubble.offsetHeight || 56;
-      const bx = Math.max(12, Math.min(window.innerWidth - bw - 12, pos.left - bw + 32));
-      const by = Math.max(12, pos.top - bh + 20);
+      const bw = bubble.offsetWidth || 200;
+      const bh = bubble.offsetHeight || 42;
+      // Place compactly beside Aqua, hugging the top edge of the composer so it never covers generated messages above
+      const bx = Math.max(12, Math.min(window.innerWidth - bw - 12, pos.left - bw - 6));
+      const by = Math.max(12, pos.top + 86 - bh);
       bubble.style.left = Math.round(bx) + 'px';
       bubble.style.top = Math.round(by) + 'px';
     }
@@ -882,10 +892,11 @@ export const INJECT_PAYLOAD = `(function () {
     lastEggText = egg.text;
 
     bubble.innerHTML = '';
-    const tag = document.createElement('div');
+    const tag = document.createElement('span');
     tag.className = 'agy-aqua-bubble-tag';
     tag.textContent = egg.tag;
-    const body = document.createElement('div');
+    const body = document.createElement('span');
+    body.className = 'agy-aqua-bubble-body';
     body.textContent = egg.text;
     bubble.append(tag, body);
 
@@ -904,7 +915,7 @@ export const INJECT_PAYLOAD = `(function () {
     clearTimeout(bubbleHideTimer);
     bubbleHideTimer = setTimeout(() => {
       if (!destroyed) bubble.classList.remove('show', 'panic');
-    }, 4600);
+    }, 3600);
   }
 
   stage.addEventListener('mouseenter', () => {
@@ -1026,8 +1037,8 @@ export const INJECT_PAYLOAD = `(function () {
   }
 
   function showSceneBubble(mode, fx) {
-    // Do not interrupt while user is actively typing (< 5s since last keystroke)
-    if (Date.now() - lastActivityAt < 5000) return;
+    // Stay silent while user is typing (< 5s), while AI is generating, or randomly 55% of the time so chat stays clean
+    if (thinkingMode || Date.now() - lastActivityAt < 5000 || Math.random() > 0.45) return;
     const pool = SCENES[mode];
     if (!pool || !pool.length) return;
     const filtered = pool.filter(e => e.text !== lastEggText);
@@ -1036,10 +1047,11 @@ export const INJECT_PAYLOAD = `(function () {
     lastEggAt = Date.now();
 
     bubble.innerHTML = '';
-    const tag = document.createElement('div');
+    const tag = document.createElement('span');
     tag.className = 'agy-aqua-bubble-tag';
     tag.textContent = line.tag;
-    const body = document.createElement('div');
+    const body = document.createElement('span');
+    body.className = 'agy-aqua-bubble-body';
     body.textContent = line.text;
     bubble.append(tag, body);
 
@@ -1051,7 +1063,7 @@ export const INJECT_PAYLOAD = `(function () {
     clearTimeout(bubbleHideTimer);
     bubbleHideTimer = setTimeout(() => {
       if (!destroyed) bubble.classList.remove('show', 'panic');
-    }, 3900);
+    }, 3200);
   }
 
   function moveAquaTo(targetRight, facingHint = null) {
@@ -1248,6 +1260,8 @@ export const INJECT_PAYLOAD = `(function () {
       clearSceneTimers();
       if (thinkingMode) {
         clearTimeout(animResetTimer);
+        clearTimeout(bubbleHideTimer);
+        bubble.classList.remove('show', 'panic');
         currentAnim = 'magic';
         stage.setAttribute('data-anim', 'magic');
         stage.setAttribute('data-pose', 'magic');
@@ -1263,18 +1277,10 @@ export const INJECT_PAYLOAD = `(function () {
     }
   }, 550);
 
-  // Ambient thinking-state encouragement (idle/general stories are handled by runPoseStory)
+  // Keep silent during AI streaming so bubble never blocks generated output
   let randomEggTimer = 0;
   function scheduleNextRandomEgg() {
-    if (destroyed) return;
-    const delay = 22000 + Math.floor(Math.random() * 18000);
-    randomEggTimer = setTimeout(() => {
-      if (destroyed) return;
-      if (!document.hidden && !isDragging && thinkingMode && Math.random() < 0.7) {
-        triggerAquaEgg('thinking');
-      }
-      scheduleNextRandomEgg();
-    }, delay);
+    // Reserved for manual/click eggs; ambient bubbles are gated inside runPoseStory
   }
 
   syncAquaPos();
