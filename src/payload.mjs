@@ -1,12 +1,12 @@
-// Agy Aqua Pet — Payload v2.6.0
+// Agy Aqua Pet — Payload v2.7.0
 // 1. Native-Look Smooth Caret
 // 2. 5-Stage Ink-Flow Stream Fade (CSS.highlights)
-// 3. HD Hand-Drawn 7-Pose KonoSuba Aqua Mascot with Per-Pose Mini-Scenarios
+// 3. HD Hand-Drawn 7-Pose Day + 3-Pose Night Pajamas KonoSuba Aqua Mascot (Auto Dark/Night Switch + Right-Click Toggle)
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-export const PAYLOAD_VERSION = '2.6.1';
+export const PAYLOAD_VERSION = '2.7.0';
 
 const ASSETS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 
@@ -28,6 +28,9 @@ const AQUA_SIT_URI = loadWebpDataUri('aqua-sit.webp', AQUA_IDLE_URI);
 const AQUA_SLEEP_URI = loadWebpDataUri('aqua-sleep.webp', AQUA_IDLE_URI);
 const AQUA_JUMP_URI = loadWebpDataUri('aqua-jump.webp', AQUA_IDLE_URI);
 const AQUA_WORKER_URI = loadWebpDataUri('aqua-worker.webp', AQUA_IDLE_URI);
+const AQUA_NIGHT_IDLE_URI = loadWebpDataUri('aqua-night-idle.webp', AQUA_IDLE_URI);
+const AQUA_NIGHT_SIT_URI = loadWebpDataUri('aqua-night-sit.webp', AQUA_SIT_URI);
+const AQUA_NIGHT_SLEEP_URI = loadWebpDataUri('aqua-night-sleep.webp', AQUA_SLEEP_URI);
 
 export const INJECT_PAYLOAD = `(function () {
   'use strict';
@@ -52,7 +55,10 @@ export const INJECT_PAYLOAD = `(function () {
     sit: ${JSON.stringify(AQUA_SIT_URI)},
     sleep: ${JSON.stringify(AQUA_SLEEP_URI)},
     jump: ${JSON.stringify(AQUA_JUMP_URI)},
-    worker: ${JSON.stringify(AQUA_WORKER_URI)}
+    worker: ${JSON.stringify(AQUA_WORKER_URI)},
+    'night-idle': ${JSON.stringify(AQUA_NIGHT_IDLE_URI)},
+    'night-sit': ${JSON.stringify(AQUA_NIGHT_SIT_URI)},
+    'night-sleep': ${JSON.stringify(AQUA_NIGHT_SLEEP_URI)}
   };
 
   const cleanups = [];
@@ -151,24 +157,36 @@ export const INJECT_PAYLOAD = `(function () {
       transition: opacity 0.26s ease-in-out, filter 0.35s ease;
       animation: agy-aqua-breathe 3.4s ease-in-out infinite;
     }
-    .agy-aqua-stage[data-pose="idle"] .agy-aqua-sprite[data-k="idle"],
+    /* Day sprites (when data-night="0") */
+    .agy-aqua-stage[data-night="0"][data-pose="idle"] .agy-aqua-sprite[data-k="idle"],
+    .agy-aqua-stage[data-night="0"][data-pose="sit"] .agy-aqua-sprite[data-k="sit"],
+    .agy-aqua-stage[data-night="0"][data-pose="sleep"] .agy-aqua-sprite[data-k="sleep"],
+    /* Night pajamas sprites (when data-night="1") */
+    .agy-aqua-stage[data-night="1"][data-pose="idle"] .agy-aqua-sprite[data-k="night-idle"],
+    .agy-aqua-stage[data-night="1"][data-pose="sit"] .agy-aqua-sprite[data-k="night-sit"],
+    .agy-aqua-stage[data-night="1"][data-pose="sleep"] .agy-aqua-sprite[data-k="night-sleep"],
+    /* Shared action sprites across day & night */
     .agy-aqua-stage[data-pose="magic"] .agy-aqua-sprite[data-k="magic"],
     .agy-aqua-stage[data-pose="cry"] .agy-aqua-sprite[data-k="cry"],
-    .agy-aqua-stage[data-pose="sit"] .agy-aqua-sprite[data-k="sit"],
-    .agy-aqua-stage[data-pose="sleep"] .agy-aqua-sprite[data-k="sleep"],
     .agy-aqua-stage[data-pose="jump"] .agy-aqua-sprite[data-k="jump"],
     .agy-aqua-stage[data-pose="worker"] .agy-aqua-sprite[data-k="worker"] {
       opacity: 1;
     }
+    /* Soft moonlight tone in night mode so sprites blend comfortably on dark UI */
+    .agy-aqua-stage[data-night="1"] .agy-aqua-sprite {
+      filter: brightness(0.92) contrast(1.03) drop-shadow(0 4px 13px rgba(129, 140, 248, 0.38));
+    }
     /* Pose-specific framing so sitting/sleeping/jumping align naturally on the composer ledge */
-    .agy-aqua-sprite[data-k="sit"] {
+    .agy-aqua-sprite[data-k="sit"],
+    .agy-aqua-sprite[data-k="night-sit"] {
       width: 72px;
       left: -2px;
       bottom: -14px;
       top: auto;
       height: 92px;
     }
-    .agy-aqua-sprite[data-k="sleep"] {
+    .agy-aqua-sprite[data-k="sleep"],
+    .agy-aqua-sprite[data-k="night-sleep"] {
       width: 98px;
       left: -15px;
       bottom: -3px;
@@ -315,6 +333,15 @@ export const INJECT_PAYLOAD = `(function () {
     .agy-aqua-bubble.show {
       opacity: 0.92;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+    .agy-aqua-bubble.night {
+      color: #e6eafa;
+      background: rgba(19, 24, 44, 0.86);
+      border-color: rgba(129, 140, 248, 0.48);
+      box-shadow: 0 4px 16px -4px rgba(99, 102, 241, 0.34);
+    }
+    .agy-aqua-bubble.night .agy-aqua-bubble-tag {
+      color: #a5b4fc;
     }
     .agy-aqua-bubble.panic {
       border-color: rgba(244, 114, 182, 0.6);
@@ -680,8 +707,9 @@ export const INJECT_PAYLOAD = `(function () {
   stage.setAttribute('data-facing', 'right');
   stage.setAttribute('data-anim', 'idle');
   stage.setAttribute('data-pose', 'idle');
+  stage.setAttribute('data-night', '0');
   stage.setAttribute('data-ag-no-i18n', '1');
-  stage.title = '点一下逗阿库娅 / 按住可拎起她 ✨（连戳 3 下会大哭）';
+  stage.title = '左键逗阿库娅 / 按住拎起 / 右键切换日间·夜间睡衣 ✨（连戳 3 下大哭）';
 
   const tiltWrap = document.createElement('div');
   tiltWrap.className = 'agy-aqua-tilt';
@@ -689,7 +717,7 @@ export const INJECT_PAYLOAD = `(function () {
   const flipWrap = document.createElement('div');
   flipWrap.className = 'agy-aqua-flip';
 
-  for (const k of ['idle', 'magic', 'cry', 'sit', 'sleep', 'jump', 'worker']) {
+  for (const k of ['idle', 'magic', 'cry', 'sit', 'sleep', 'jump', 'worker', 'night-idle', 'night-sit', 'night-sleep']) {
     const img = document.createElement('img');
     img.className = 'agy-aqua-sprite';
     img.setAttribute('data-k', k);
@@ -715,9 +743,39 @@ export const INJECT_PAYLOAD = `(function () {
   cleanups.push(() => bubble.remove());
 
   let offsetRight = 24;
-  let restPose = 'worker'; // 'idle' | 'sit' | 'sleep' | 'worker'
-  let lastAutoPose = 'worker';
-  let currentAnim = 'work';
+  let restPose = 'sit'; // 'idle' | 'sit' | 'sleep' | 'worker'
+  let lastAutoPose = 'sit';
+  let currentAnim = 'sit';
+  let isNightMode = false;
+  let nightPref = (() => {
+    try { return localStorage.getItem('agy-aqua-night-mode') || 'auto'; } catch { return 'auto'; }
+  })();
+
+  function computeNightMode() {
+    if (nightPref === 'night') return true;
+    if (nightPref === 'day') return false;
+    const darkUi =
+      document.documentElement.classList.contains('dark') ||
+      Boolean(document.body?.classList.contains('dark')) ||
+      document.documentElement.getAttribute('data-theme') === 'dark';
+    const hour = new Date().getHours();
+    return darkUi || hour >= 21 || hour < 6;
+  }
+
+  function syncNightMode() {
+    const next = computeNightMode();
+    if (next !== isNightMode) {
+      isNightMode = next;
+      stage.setAttribute('data-night', isNightMode ? '1' : '0');
+      bubble.classList.toggle('night', isNightMode);
+    }
+  }
+  syncNightMode();
+
+  const themeObs = new MutationObserver(() => { if (!destroyed) syncNightMode(); });
+  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  if (document.body) themeObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  cleanups.push(() => themeObs.disconnect());
   let animResetTimer = 0;
   let emoteTimer = 0;
   let bubbleHideTimer = 0;
@@ -844,7 +902,8 @@ export const INJECT_PAYLOAD = `(function () {
       nature: ['💧', '🌸', '✨', '🌊', '🌺', '💦'],
       purify: ['✨', '💧', '🫧', '⭐', '💎'],
       panic: ['💧', '💦', '😱', '💧', '💦'],
-      zzz: ['💤', '✨', '☁️'],
+      zzz: ['💤', '🌙', '⭐', '☁️'],
+      night: ['🌙', '⭐', '✨', '🍶', '🫧'],
       work: ['🧱', '💦', '⚒️', '✨'],
       sparkle: ['✨', '⭐', '💧', '🍶']
     };
@@ -901,6 +960,7 @@ export const INJECT_PAYLOAD = `(function () {
     bubble.append(tag, body);
 
     bubble.classList.remove('panic', 'show');
+    bubble.classList.toggle('night', isNightMode);
     if (egg.fx === 'panic') bubble.classList.add('panic');
     bubble.classList.add('show');
     syncAquaPos();
@@ -981,6 +1041,43 @@ export const INJECT_PAYLOAD = `(function () {
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
 
+  stage.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const order = ['auto', 'night', 'day'];
+    nightPref = order[(order.indexOf(nightPref) + 1) % order.length];
+    try { localStorage.setItem('agy-aqua-night-mode', nightPref); } catch {}
+    syncNightMode();
+    const labels = {
+      auto: '🌙 自动模式（深色主题 / 21:00 后自动换睡衣）',
+      night: '🛌 强制夜间睡衣模式（随时看睡衣阿库娅）',
+      day: '☀️ 强制日间女神装模式'
+    };
+    const pos = getAquaCoords();
+    bubble.innerHTML = '';
+    const tag = document.createElement('span');
+    tag.className = 'agy-aqua-bubble-tag';
+    tag.textContent = isNightMode ? '🌙 换装完成' : '☀️ 换装完成';
+    const body = document.createElement('span');
+    body.className = 'agy-aqua-bubble-body';
+    body.textContent = labels[nightPref];
+    bubble.append(tag, body);
+    bubble.classList.remove('panic', 'show');
+    bubble.classList.toggle('night', isNightMode);
+    bubble.classList.add('show');
+    if (isNightMode && !['idle', 'sit', 'sleep'].includes(restPose)) {
+      restPose = 'sit';
+      applyRestPose();
+    }
+    syncAquaPos();
+    if (pos) spawnParticles(pos.cx, pos.cy, isNightMode ? 'night' : 'sparkle');
+    showEmote(isNightMode ? '🌙' : '☀️', 1500);
+    clearTimeout(bubbleHideTimer);
+    bubbleHideTimer = setTimeout(() => {
+      if (!destroyed) bubble.classList.remove('show', 'panic');
+    }, 3000);
+  });
+
   bubble.addEventListener('click', () => {
     clearTimeout(bubbleHideTimer);
     bubble.classList.remove('show', 'panic');
@@ -1023,6 +1120,21 @@ export const INJECT_PAYLOAD = `(function () {
     ]
   };
 
+  const NIGHT_SCENES = {
+    sit: [
+      { tag: '🍶 睡衣夜酌中', text: '哈啊～穿着睡衣晃腿喝起泡酒才是女神的夜晚！老大还在加班写 Bug 啊？真可怜呢噗嗤！' },
+      { tag: '🌙 毒舌查岗', text: '都这么晚了老大还不睡，头发会掉光的哦！算了，本女神勉为其难穿睡衣陪你坐会儿吧～' }
+    ],
+    sleep: [
+      { tag: '🛌 星月小被子', text: '呼呼……zzZ……盖上被子就听不见债主敲门了……再睡五分钟嘛老大……' },
+      { tag: '💤 深夜梦呓', text: '唔嗯……把白天的报错全净化成起泡酒……嘿嘿我真是天才……zzZ……' }
+    ],
+    walk: [
+      { tag: '🛌 抱枕头巡逻', text: '打哈欠……本女神穿着睡衣还要抱枕头巡逻，老大你是不是该发点夜宵补贴呀？' },
+      { tag: '🌙 睡衣神性大发', text: '就算穿着睡衣戴着眼罩，我也是至高无上的水之女神哦！不许笑话我的睡衣！' }
+    ]
+  };
+
   let sceneTimers = [];
   function clearSceneTimers() {
     for (const id of sceneTimers) clearTimeout(id);
@@ -1039,7 +1151,7 @@ export const INJECT_PAYLOAD = `(function () {
   function showSceneBubble(mode, fx) {
     // Stay silent while user is typing (< 5s), while AI is generating, or randomly 55% of the time so chat stays clean
     if (thinkingMode || Date.now() - lastActivityAt < 5000 || Math.random() > 0.45) return;
-    const pool = SCENES[mode];
+    const pool = (isNightMode && NIGHT_SCENES[mode]) ? NIGHT_SCENES[mode] : SCENES[mode];
     if (!pool || !pool.length) return;
     const filtered = pool.filter(e => e.text !== lastEggText);
     const line = (filtered.length ? filtered : pool)[Math.floor(Math.random() * (filtered.length ? filtered.length : pool.length))];
@@ -1056,6 +1168,7 @@ export const INJECT_PAYLOAD = `(function () {
     bubble.append(tag, body);
 
     bubble.classList.remove('panic', 'show');
+    bubble.classList.toggle('night', isNightMode);
     if (fx === 'panic') bubble.classList.add('panic');
     bubble.classList.add('show');
     syncAquaPos();
@@ -1232,7 +1345,7 @@ export const INJECT_PAYLOAD = `(function () {
     }
   }
 
-  // Autonomous random 7-pose mini-story loop (every 9s - 14s)
+  // Autonomous random multi-pose mini-story loop (every 9s - 14s; favors cozy pajama poses at night)
   let behaviorTimer = 0;
   function scheduleNextBehavior() {
     if (destroyed) return;
@@ -1240,7 +1353,9 @@ export const INJECT_PAYLOAD = `(function () {
     behaviorTimer = setTimeout(() => {
       if (destroyed) return;
       if (!document.hidden && !isBusyAnim()) {
-        const allModes = ['worker', 'sit', 'sleep', 'walk', 'jump', 'magic', 'cry'];
+        const allModes = isNightMode
+          ? ['sit', 'sleep', 'walk', 'sit', 'sleep', 'magic', 'jump', 'cry']
+          : ['worker', 'sit', 'sleep', 'walk', 'jump', 'magic', 'cry'];
         const pool = allModes.filter(m => m !== lastAutoPose);
         const pick = pool[Math.floor(Math.random() * pool.length)];
         lastAutoPose = pick;
@@ -1250,9 +1365,10 @@ export const INJECT_PAYLOAD = `(function () {
     }, delay);
   }
 
-  // Sync position & watch AI thinking state
+  // Sync position, night mode & watch AI thinking state
   const pollTimer = setInterval(() => {
     if (destroyed) return;
+    syncNightMode();
     syncAquaPos();
     const nowThinking = Boolean(document.querySelector('[data-testid="input-cancel-button"]'));
     if (nowThinking !== thinkingMode) {
@@ -1289,8 +1405,9 @@ export const INJECT_PAYLOAD = `(function () {
   scheduleNextRandomEgg();
   const introTimer = setTimeout(() => {
     if (!destroyed && !thinkingMode) {
-      lastAutoPose = 'worker';
-      runPoseStory('worker');
+      const startMode = isNightMode ? 'sit' : 'worker';
+      lastAutoPose = startMode;
+      runPoseStory(startMode);
     }
   }, 450);
 

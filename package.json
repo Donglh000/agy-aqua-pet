@@ -1,6 +1,6 @@
 {
   "name": "agy-aqua-pet",
-  "version": "2.6.1",
+  "version": "2.7.0",
   "description": "Zero-dependency Antigravity Desktop enhancement: 7-pose KonoSuba Aqua desktop pet with mini-scenarios, native-look smooth typing caret, and 5-stage ink-flow stream fade.",
   "type": "module",
   "private": false,
